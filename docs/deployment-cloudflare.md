@@ -96,6 +96,24 @@ there, never the keys).
 
 **Tests:** `node --test worker/index.test.mjs` (Turnstile and Resend mocked).
 
+## The Gindi Studio app (/app/)
+
+`studio_app/` is the Gindi Studio app (finishing-project management: custody,
+expense approvals, budgets, treasury, tasks, client statements), an installable
+web app whose accounts and data are in Supabase. Its own project is
+`mustafaelgindi8-png/Gindi-Website` (folder `app/`); this is a copy of it.
+`manage.py export_static` publishes the folder unchanged at `/app/`.
+
+- **Updating it:** copy the app's files over `studio_app/` and push. Bump
+  `VERSION` in `studio_app/sw.js` with every change, or installed phones keep the
+  old version.
+- **Supabase:** in Authentication > URL Configuration, the Site URL and the
+  Redirect URLs must include `https://gindi-studio.com/app/`, or sign-up and
+  password-reset emails link back to the old address.
+- `config.js` holds Supabase's public (publishable) key only, by design; the
+  database's row-level security decides who sees what. Never put the
+  `service_role` key there.
+
 ## Calculator dashboard (Worker + D1)
 
 Each opening of a free calculator (once per calculator in a browser tab) emails

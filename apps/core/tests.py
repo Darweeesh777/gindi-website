@@ -1272,6 +1272,7 @@ class StaticExportTests(SimpleTestCase):
         import tempfile
         from pathlib import Path
 
+        from django.conf import settings
         from django.core.management import call_command
 
         tmp = Path(tempfile.mkdtemp())
@@ -1289,7 +1290,7 @@ class StaticExportTests(SimpleTestCase):
             published = tmp / 'published' / 'dist'
             for page in ('projects/index.html', 'projects/project-1/index.html', 'ar/projects/project-4/index.html'):
                 self.assertTrue((published / page).is_file(), page)
-            self.assertEqual(len(list(published.rglob('index.html'))), 34)
+            self.assertEqual(len(list(published.rglob('index.html'))), 35)  # 34 pages + the app
             dist = tmp / 'dist'
             for page in ('index.html', 'ar/index.html', 'about/index.html', 'services/index.html',
                          'contact/index.html', 'ar/contact/index.html', 'free-tools/index.html', 'free-tools/wire/index.html', 'ar/free-tools/paint/index.html',
@@ -1298,7 +1299,15 @@ class StaticExportTests(SimpleTestCase):
             # Projects switched off: no project pages at all.
             self.assertFalse((dist / 'projects').exists())
             self.assertFalse((dist / 'ar' / 'projects').exists())
-            self.assertEqual(len(list(dist.rglob('index.html'))), 24)
+            self.assertEqual(len(list(dist.rglob('index.html'))), 25)  # 24 pages + the app
+            # The Gindi Studio app at /app/: every file of studio_app/, byte for byte, and nothing renamed.
+            source = Path(settings.BASE_DIR) / 'studio_app'
+            app_files = sorted(p.relative_to(source) for p in source.rglob('*') if p.is_file())
+            self.assertIn(Path('index.html'), app_files)
+            self.assertIn(Path('sw.js'), app_files)
+            self.assertEqual(sorted(p.relative_to(dist / 'app') for p in (dist / 'app').rglob('*') if p.is_file()), app_files)
+            for name in app_files:
+                self.assertEqual((dist / 'app' / name).read_bytes(), (source / name).read_bytes(), name)
             # The Design Studio: both pages, its modules by bare name (import map) and its assets.
             studio_page = (dist / 'design-studio' / 'index.html').read_text(encoding='utf-8')
             self.assertTrue((dist / 'ar' / 'design-studio' / 'index.html').is_file())
@@ -1331,6 +1340,8 @@ class StaticExportTests(SimpleTestCase):
             self.assertIn('X-Robots-Tag: noindex, nofollow', headers)
             self.assertIn('X-Frame-Options: DENY', headers)
             self.assertIn('Cache-Control: public, max-age=31536000, immutable', headers)
+            # The year-long cache is for /static/ only: the app's names never change, so it must revalidate.
+            self.assertNotIn('/app', headers)
             self.assertFalse((dist / 'static' / 'admin').exists())
         finally:
             shutil.rmtree(tmp, ignore_errors=True)

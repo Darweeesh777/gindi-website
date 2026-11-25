@@ -8,6 +8,8 @@ saved as <path>/index.html, next to:
                config.settings.static_export)
 - 404.html, ar/404.html   the branded 404 pages (the host serves the nearest one)
 - robots.txt
+- app/         the Gindi Studio app, copied unchanged from studio_app/ (its own
+               project; see docs/deployment-cloudflare.md)
 - _redirects   the site's redirects (/free-estimate/, /favicon.ico)
 - _headers     security headers, noindex while SITE_NOINDEX is on, caching
 
@@ -51,6 +53,11 @@ SLUGS = {
 # static/Tools/ (kept unchanged for comparison; the site runs static/js/tools/).
 PRIVATE_STATIC = ('admin/', 'Tools/')
 
+# Published as they are, outside Django: folder in this repository -> path on the site.
+# The Gindi Studio app (an installable web app on Supabase) keeps its own relative
+# links, service worker and update number (studio_app/sw.js), so nothing in it is renamed.
+WEB_APPS = {'studio_app': 'app'}
+
 SECURITY_HEADERS = {
     'X-Frame-Options': 'DENY',
     'X-Content-Type-Options': 'nosniff',
@@ -83,6 +90,11 @@ class Command(BaseCommand):
 
         call_command('collectstatic', interactive=False, verbosity=0)
         hashed, static_count = self._copy_static(out)
+        for folder, path in WEB_APPS.items():
+            source = Path(settings.BASE_DIR) / folder
+            if not (source / 'index.html').is_file():
+                raise CommandError(f'{folder}/index.html is missing: the app at /{path}/ would not load.')
+            shutil.copytree(source, out / path)
 
         pages, redirects = self._routes()
         client = Client(HTTP_HOST=base.netloc)
@@ -122,7 +134,8 @@ class Command(BaseCommand):
         self._write(out, '_headers', '\n'.join(rules) + '\n')
 
         self.stdout.write(self.style.SUCCESS(
-            f'Exported {len(pages)} pages, {static_count} static files, 2 404 pages and '
+            f'Exported {len(pages)} pages, {static_count} static files, the app at '
+            f'{", ".join("/" + p + "/" for p in WEB_APPS.values())}, 2 404 pages and '
             f'{len(redirects)} redirects to {out} (site address {base.scheme}://{base.netloc}, '
             f'noindex {"on" if settings.SITE_NOINDEX else "off"}).'))
 
