@@ -95,7 +95,7 @@ const L={
   newPass:['كلمة المرور الجديدة','New password'], setPass:['حفظ كلمة المرور','Save password'], passSaved:['تم حفظ كلمة المرور','Password saved'],
   checkEmail:['تحقق من بريدك','Check your email'], checkEmailM:['أرسلنا رابط تأكيد إلى {e}. افتحه ثم ارجع وسجّل الدخول.','We sent a confirmation link to {e}. Open it, then come back and sign in.'], backSignin:['العودة لتسجيل الدخول','Back to sign in'],
   authSub:['سجّل الدخول لمتابعة مشروعاتك','Sign in to follow your projects'], signupSub:['حساب واحد للمدير والمهندسين والعملاء','One account type for managers, engineers and clients'],
-  onboardT:['خطوة أخيرة','One last step'], onboardM:['أنشئ شركتك، أو انضم لشركة بالكود الذي أرسله لك المدير.','Create your company, or join one with the code your manager sent you.'],
+  onboardT:['خطوة أخيرة','One last step'], onboardM:['هذا التطبيق لفريق Gindi Studio فقط. انضم بالكود الذي أرسله لك المدير.','This app is for the Gindi Studio team only. Join with the code your manager sent you.'],
   createCo:['إنشاء شركة جديدة','Create a new company'], coName:['اسم الشركة','Company name'], createCoBtn:['إنشاء الشركة','Create company'], coHint:['ستصبح مدير الشركة.','You will be the company manager.'],
   joinCo:['الانضمام بكود','Join with a code'], joinCode:['كود الشركة','Company code'], joinBtn:['إرسال طلب الانضمام','Send join request'],
   pendingT:['طلبك قيد المراجعة','Your request is being reviewed'], pendingM:['طلبت الانضمام إلى {c}. سيحدد المدير دورك ومشروعاتك، ثم يفتح التطبيق تلقائيًا.','You asked to join {c}. The manager will set your role and projects, then the app opens automatically.'],
@@ -104,7 +104,8 @@ const L={
   inviteT:['دعوة فريقك وعملائك','Invite your team and clients'], inviteM:['أرسل لهم رابط التطبيق والكود. بعد التسجيل يظهرون هنا لتحدد دورهم.','Send them the app link and this code. After they sign up they appear here so you can set their role.'],
   codeLbl:['كود الانضمام','Join code'], sendInvite:['دعوة على واتساب','Invite on WhatsApp'], copyCode:['نسخ الدعوة','Copy invite'],
   inviteText:['أهلًا 👋\nتقدر تتابع مشروعك مع {c} على تطبيق Gindi Studio:\n\n1) افتح الرابط: {u}\n2) ثبّت التطبيق:\n   • آيفون: افتح الرابط في سفاري ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية»\n   • أندرويد: افتح الرابط في كروم ← «تثبيت التطبيق»\n3) اضغط «إنشاء حساب» واكتب اسمك وبريدك وكلمة مرور\n4) اختر «الانضمام بكود» واكتب الكود: {k}\n\nبعد موافقتنا هيظهر لك مشروعك مباشرة.','Hello 👋\nYou can follow your project with {c} on the Gindi Studio app:\n\n1) Open the link: {u}\n2) Install the app:\n   • iPhone: open the link in Safari → Share → "Add to Home Screen"\n   • Android: open the link in Chrome → "Install app"\n3) Tap "Create account" and enter your name, email and a password\n4) Choose "Join with a code" and enter: {k}\n\nOnce we approve you, your project appears right away.'],
-  requests:['طلبات الانضمام','Join requests'], members:['أعضاء الشركة','Company members'], role:['الدور','Role'], projectsAccess:['المشروعات','Projects'],
+  requests:['طلبات الانضمام','Join requests'], addMemberT:['إضافة عضو','Add a member'], addMemberM:['أدخل اسم العضو وبريده ودوره. سيصله بريد فيه رابط لاختيار كلمة المرور والدخول مباشرة.','Enter their name, email and role. They get an email with a link to choose a password and sign straight in.'], addBtn:['إضافة وإرسال الدعوة','Add and send invitation'], didInvite:['تم إرسال الدعوة إلى {e}','Invitation sent to {e}'], resendLink:['إرسال رابط الدخول مرة أخرى','Send sign-in link again'], didResend:['تم إرسال الرابط','Link sent'], err_member_exists:['هذا البريد لديه حساب بالفعل','This email already has an account'], err_email_send:['تعذّر إرسال البريد: {m}','The email could not be sent: {m}'], notLinkedT:['حسابك غير مفعّل بعد','Your account is not active yet'], notLinkedM:['الدخول للتطبيق بدعوة من مدير Gindi Studio فقط. اطلب منه إضافتك.','The app is by invitation from the Gindi Studio manager only. Ask them to add you.'], setYourPass:['أهلًا بك! اختر كلمة المرور','Welcome! Choose your password'],
+members:['أعضاء الشركة','Company members'], role:['الدور','Role'], projectsAccess:['المشروعات','Projects'],
   remove:['إزالة من الشركة','Remove from company'], confirmRemove:['اضغط مرة أخرى لتأكيد الإزالة','Tap again to confirm removal'], didSetMember:['تم تحديث العضو','Member updated'], didRemove:['تمت إزالة العضو','Member removed'],
   noRequests:['لا توجد طلبات جديدة','No new requests'], clientNeedsProject:['اختر مشروع العميل','Choose the client\'s project'], editMember:['تعديل العضو','Edit member'], you:['أنت','You'],
   accountsT:['حسابات الخزينة','Treasury accounts'], accName:['اسم الحساب','Account name'], opening:['الرصيد الافتتاحي','Opening balance'], editAcc:['تعديل الحساب','Edit account'],
@@ -112,9 +113,12 @@ const L={
   itemsBudget:['البنود وميزانياتها (اترك الخانة فارغة لاستبعاد البند)','Work items and budgets (leave blank to skip)'], didProject:['تم إنشاء المشروع','Project created'], needName:['اكتب الاسم','Enter a name'],
   noProjects:['لا توجد مشروعات بعد','No projects yet'], firstProject:['أنشئ أول مشروع','Create your first project'], noAssigned:['لم يتم ربطك بأي مشروع بعد. اطلب من المدير إضافتك.','You haven\'t been added to a project yet. Ask your manager to add you.'],
   offline:['لا يوجد اتصال، تعرض آخر بيانات محفوظة','Offline, showing the last saved data'], netErr:['تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.','Couldn\'t connect. Check your internet and try again.'],
-  err_code:['الكود غير صحيح','That code is not valid'], err_login:['البريد أو كلمة المرور غير صحيحة','Wrong email or password'], err_exists:['هذا البريد مسجل بالفعل. سجّل الدخول.','This email is already registered. Sign in instead.'], err_confirm:['أكّد بريدك أولًا من الرابط الذي أرسلناه','Confirm your email first using the link we sent'],
+  err_code:['الكود غير صحيح','That code is not valid'], err_closed:['إنشاء شركة جديدة غير متاح. انضم بالكود الذي أرسله لك المدير.','Creating a new company is not available. Join with the code your manager sent you.'], err_login:['البريد أو كلمة المرور غير صحيحة','Wrong email or password'], err_exists:['هذا البريد مسجل بالفعل. سجّل الدخول.','This email is already registered. Sign in instead.'], err_confirm:['أكّد بريدك أولًا من الرابط الذي أرسلناه','Confirm your email first using the link we sent'],
   err_generic:['حدث خطأ: {m}','Something went wrong: {m}'], err_denied:['ليست لديك صلاحية لهذا الإجراء','You don\'t have permission to do that'], passShort:['كلمة المرور 6 أحرف على الأقل','Password must be at least 6 characters'],
   wait:['لحظة…','One moment…'],
+  editTx:['تعديل الحركة','Edit entry'], editBtn:['تعديل','Edit'], deleteTx:['حذف الحركة','Delete entry'], confirmDelete:['اضغط مرة أخرى لتأكيد الحذف','Tap again to confirm deletion'],
+  didDelete:['تم حذف الحركة','Entry deleted'], didUpdate:['تم تعديل الحركة','Entry updated'], editHint:['التعديل والحذف يغيّروا الأرصدة والكشوف فورًا.','Editing or deleting updates balances and statements straight away.'],
+  generalMoves:['حركات عامة (عُهد المهندسين)','General (engineer custody)'], net:['الصافي','Net'],
   exportX:['تصدير Excel','Export to Excel'], exportT:['تصدير البيانات','Export data'], allProjects:['كل المشروعات','All projects'], fromD:['من تاريخ','From'], toD:['إلى تاريخ','To'],
   periodHint:['اترك التاريخين فارغين لتصدير كل الفترات. الملخص وكشوف الحساب وميزانية البنود تشمل كل الفترات دائمًا.','Leave both dates empty to export everything. The summary, statements and item budgets always cover all dates.'],
   exportBtn:['تصدير الملف','Export file'], preparing:['جارٍ تجهيز أداة التصدير…','Getting the export ready…'], exported:['تم تجهيز الملف','File ready'], exportFail:['تعذّر تحميل أداة التصدير. تحقق من الإنترنت وحاول مرة أخرى.','Couldn\'t load the export tool. Check your internet and try again.'],
@@ -153,7 +157,8 @@ const IC={
 };
 
 // ---------- backend ----------
-const RECOVERY=/type=recovery/.test(location.hash);
+// A password link (forgot password) or an invitation from the manager: both end on "choose your password".
+const RECOVERY=/type=(recovery|invite)/.test(location.hash), INVITE=/type=invite/.test(location.hash);
 const CFG=window.GINDI_APP_CONFIG||{};
 const sb=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase&&window.supabase.createClient)
   ? window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})
@@ -390,9 +395,20 @@ function errMsg(e){
   if(/already registered|already been registered|User already/i.test(m))return t('err_exists');
   if(/Email not confirmed/i.test(m))return t('err_confirm');
   if(/invalid code/i.test(m))return t('err_code');
+  if(/company creation is closed/i.test(m))return t('err_closed');
+  if(/member exists/i.test(m))return t('err_member_exists');
+  if(/^email failed: /i.test(m))return t('err_email_send',{m:m.replace(/^email failed: /i,'')});
+  if(/client needs a project/i.test(m))return t('clientNeedsProject');
   if(/row-level security|permission denied|manager only|not allowed/i.test(m))return t('err_denied');
   if(/Password should be/i.test(m))return t('passShort');
   return t('err_generic',{m});
+}
+// The manager's invite-member Edge Function (docs/studio-app/supabase/functions/invite-member in the website project).
+async function invokeMember(body){
+  const {data,error}=await sb.functions.invoke('invite-member',{body});
+  if(error){let d={};try{d=await error.context.json()}catch(e){}
+    throw new Error(d.error==='exists'?'member exists':d.error==='email'?'email failed: '+(d.detail||''):d.error||error.message)}
+  return data;
 }
 async function must(p){const r=await p;if(r&&r.error)throw r.error;return r?r.data:null}
 
@@ -432,6 +448,7 @@ function renderNav(tabs){
 const head=(title,sub,actions='')=>`<div class="head"><div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${actions?`<div class="btns">${actions}</div>`:''}</div>`;
 const demoNote=()=>live()?'':`<div class="demo-note">${t('demo')} <button class="btn ghost sm" data-act="reset">${t('reset')}</button>${sb?`<button class="btn sm" data-act="leave-demo">${t('signin')}</button>`:''}</div>`;
 const statusPill=s=>s==='approved'?`<span class="pill p-ok">${t('approved')}</span>`:s==='rejected'?`<span class="pill p-bad">${t('rejected')}</span>`:`<span class="pill p-warn">${t('pending')}</span>`;
+const editBtn=x=>S.role==='manager'?`<button class="btn ghost sm" data-act="m-tx" data-id="${x.id}">${t('editBtn')}</button>`:'';
 const rcptBtn=x=>`<button class="receipt-btn" data-act="receipt" data-id="${x.id}" aria-label="${t('receipt')}">${x.receipt&&x.receipt.startsWith('data:')?`<img src="${x.receipt}" alt="">`:IC.receipt}</button>`;
 const greet=()=>`${t('hello')}${S.lang==='ar'?'، ':', '}${esc(person(ME[S.role]))}`;
 
@@ -535,7 +552,7 @@ function expList(list,withActions){
       extra=`<div class="chips" style="margin-top:6px">${willOver?`<span class="pill p-warn">${t('willOver')}</span>`:''}${x.by&&S.role==='manager'?`<span class="pill p-n">${t('custAfter',{v:plain(engStats(x.by).bal-x.amount)})}</span>`:''}</div>`;}
     return `<div class="row" style="align-items:flex-start">${rcptBtn(x)}<div class="grow"><div class="t">${X(x.note)||esc(itemName(x.item))}</div><div class="m">${esc(itemName(x.item))} · ${p?X(p.name):''} · ${fdate(x.date)}</div><div class="m">${x.by?t('fromCustody',{e:person(x.by)}):t('fromAcc',{a:accName(x.acc)})}${x.vendor?' · '+X(x.vendor):''}</div>${extra}
       ${withActions&&S.role==='manager'?`<div class="btns" style="margin-top:8px"><button class="btn ok sm" data-act="approve" data-id="${x.id}">${t('approve')}</button><button class="btn bad sm" data-act="reject" data-id="${x.id}">${t('reject')}</button></div>`:''}</div>
-      <div style="text-align:end;display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="amt">${money(x.amount)}</span>${statusPill(x.status)}</div></div>`}).join('')}</div>`;
+      <div style="text-align:end;display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="amt">${money(x.amount)}</span>${statusPill(x.status)}${editBtn(x)}</div></div>`}).join('')}</div>`;
 }
 function taskRows(list){
   if(!list.length)return `<div class="panel empty">${t('noTasks')}</div>`;
@@ -589,17 +606,32 @@ function vCustody(){
     <div class="split"><span>${t('given')} <b>${money(s.given)}</b></span><span>${t('spentApproved')} <b>${money(s.spent)}</b></span></div>
     <div class="split"><span>${t('pendingShort')} <b>${money(s.pend)}</b></span><span>${t('afterPending')} <b style="color:var(--${s.after<0?'bad':'ink'})">${money(s.after)}</b></span></div>
     <div class="btns"><button class="btn ghost sm" data-act="m-give" data-id="${e}">${t('giveCustody')}</button><button class="btn ghost sm" data-act="m-ret" data-id="${e}">${t('settle')}</button></div></div>`}).join('')}</div>`:`<div class="panel empty">${t('noEngineers')}</div>`}
-  <section class="sec"><h2>${t('history')}</h2>${movs.length?`<div class="panel rows">${movs.map(x=>`<div class="row"><div class="grow"><div class="t">${t('k_'+x.kind)}</div><div class="m">${x.kind==='xfer'?`${esc(person(x.from))} ${S.lang==='ar'?'←':'→'} ${esc(person(x.to))}`:`${esc(person(x.eng))} · ${esc(accName(x.acc))}`} · ${fdate(x.date)}</div></div><span class="amt">${money(x.amount)}</span></div>`).join('')}</div>`:`<div class="panel empty">${t('noMoves')}</div>`}</section>`;
+  <section class="sec"><h2>${t('history')}</h2>${movs.length?`<div class="panel rows">${movs.map(x=>`<div class="row"><div class="grow"><div class="t">${t('k_'+x.kind)}</div><div class="m">${x.kind==='xfer'?`${esc(person(x.from))} ${S.lang==='ar'?'←':'→'} ${esc(person(x.to))}`:`${esc(person(x.eng))} · ${esc(accName(x.acc))}`} · ${fdate(x.date)}</div></div><span class="amt">${money(x.amount)}</span>${editBtn(x)}</div>`).join('')}</div>`:`<div class="panel empty">${t('noMoves')}</div>`}</section>`;
 }
 function vTreasury(){
   const tot=D.accounts.reduce((s,a)=>s+accBal(a),0);
-  const movs=D.tx.filter(x=>x.acc&&(x.kind!=='exp'||x.status==='approved')).sort((a,b)=>a.date<b.date?1:-1).slice(0,20);
+  const all=D.tx.filter(x=>x.acc&&(x.kind!=='exp'||x.status==='approved')).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   const sign=x=>x.kind==='pay'||x.kind==='ret'?1:-1;
-  const label=x=>x.kind==='pay'?`${t('clientPay')} · ${P(x.project)?X(P(x.project).name):''}`:x.kind==='exp'?`${esc(itemName(x.item))} · ${P(x.project)?X(P(x.project).name):''}`:x.kind==='give'?`${t('k_give')} · ${esc(person(x.eng))}`:`${t('k_ret')} · ${esc(person(x.eng))}`;
+  const label=x=>x.kind==='pay'?[t('clientPay'),X(x.note)].filter(Boolean).join(' · '):x.kind==='exp'?[esc(itemName(x.item)),X(x.note)].filter(Boolean).join(' · '):x.kind==='give'?`${t('k_give')} · ${esc(person(x.eng))}`:`${t('k_ret')} · ${esc(person(x.eng))}`;
+  // One group per project, plus engineer custody movements that belong to no project.
+  const groups=D.projects.map(p=>({id:p.id,name:X(p.name),list:all.filter(x=>x.project===p.id)}))
+    .concat([{id:'general',name:t('generalMoves'),list:all.filter(x=>!x.project||!P(x.project))}]).filter(g=>g.list.length);
+  if(S.treF&&S.treF!=='all'&&!groups.some(g=>g.id===S.treF))S.treF='all';
+  const f=S.treF||'all',shown=f==='all'?groups:groups.filter(g=>g.id===f);
+  const sums=list=>{let i=0,o=0;list.forEach(x=>sign(x)>0?i+=x.amount:o+=x.amount);return {i,o}};
+  const row=x=>`<div class="row"><div class="grow"><div class="t">${label(x)}</div><div class="m">${esc(accName(x.acc))} · ${fdate(x.date)}</div></div><span class="amt" style="color:var(--${sign(x)>0?'ok':'ink'})">${sign(x)>0?'+':'−'}${money(x.amount)}</span>${editBtn(x)}</div>`;
+  const group=g=>{const {i,o}=sums(g.list);
+    return `<section class="sec"><h2>${g.name}</h2>
+      <div class="bal" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span class="l">${t('c_in')}</span><span class="v pos">${money(i)}</span></div><div><span class="l">${t('c_out')}</span><span class="v">${money(o)}</span></div><div><span class="l">${t('net')}</span><span class="v ${i-o<0?'neg':'pos'}">${money(i-o)}</span></div></div>
+      <div class="panel rows">${g.list.map(row).join('')}</div></section>`};
   return `${head(t('t_treasury'),t('treasurySub'),`<button class="btn" data-act="m-pay">${IC.plus}${t('recordPay')}</button><button class="btn ghost" data-act="m-exp">${t('directExp')}</button><button class="btn ghost" data-act="m-export">${IC.download}${t('exportX')}</button>`)}
   <div class="hero"><span class="l">${t('totalBal')}</span><span class="big">${money(tot)}</span></div>
   <div class="grid three">${D.accounts.map(a=>`<button class="kpi" style="text-align:start;cursor:${live()?'pointer':'default'}" ${live()?`data-act="m-acc" data-id="${a.id}"`:''}><span class="l">${t('ty_'+a.type)}</span><span class="t" style="font-weight:800">${esc(accName(a.id))}</span><span class="v">${money(accBal(a))}</span></button>`).join('')}</div>
-  <section class="sec"><h2>${t('movements')}</h2>${movs.length?`<div class="panel rows">${movs.map(x=>`<div class="row"><div class="grow"><div class="t">${label(x)}</div><div class="m">${esc(accName(x.acc))} · ${fdate(x.date)}</div></div><span class="amt" style="color:var(--${sign(x)>0?'ok':'ink'})">${sign(x)>0?'+':'−'}${money(x.amount)}</span></div>`).join('')}</div>`:`<div class="panel empty">${t('noMoves')}</div>`}</section>`;
+  <section class="sec"><h2>${t('movements')}</h2>
+    ${groups.length>1?`<div class="seg" role="group">${[{id:'all',name:t('allProjects')}].concat(groups).map(g=>`<button data-act="treF" data-f="${g.id}" aria-pressed="${f===g.id}">${g.name}</button>`).join('')}</div>`:''}
+    ${groups.length?'':`<div class="panel empty">${t('noMoves')}</div>`}
+  </section>
+  ${shown.map(group).join('')}`;
 }
 function vTasks(){
   const F=S.role==='site'?['mine','open','snag','done']:['open','task','snag','done','all'];
@@ -667,11 +699,14 @@ function vAccount(){
       <div class="split"><span>${t('email')}: <b>${esc(LV.user.email||'')}</b></span><span>${t('yourRole')}: <b>${t('r_'+S.role)}</b></span></div>
       <div class="btns"><button class="btn sm">${t('save')}</button><button class="btn ghost sm" type="button" data-act="signout">${t('signout')}</button></div>
     </form></section>
-  ${mgr?`<section class="sec"><h2>${t('inviteT')}</h2><div class="panel" style="padding:14px;display:flex;flex-direction:column;gap:10px">
-      <p style="margin:0;color:var(--muted);font-size:13.5px">${t('inviteM')}</p>
-      <div class="split"><span>${t('codeLbl')}</span><b class="num code">${esc(LV.company?.join_code||'')}</b></div>
-      <div class="btns"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(inviteText())}" target="_blank" rel="noopener">${IC.share}${t('sendInvite')}</a><button class="btn ghost" data-act="copy" data-text="${esc(inviteText())}">${IC.copy}${t('copyCode')}</button></div></div></section>
-    <section class="sec"><h2>${t('requests')} ${pend.length?`<span class="pill p-warn num">${pend.length}</span>`:''}</h2>${pend.length?`<div class="panel rows">${pend.map(mrow).join('')}</div>`:`<div class="panel empty">${t('noRequests')}</div>`}</section>`:''}
+  ${mgr?`<section class="sec"><h2>${t('addMemberT')}</h2><form class="panel" style="padding:14px;display:flex;flex-direction:column;gap:10px" data-form="add-member">
+      <p style="margin:0;color:var(--muted);font-size:13.5px">${t('addMemberM')}</p>
+      <div class="f2"><div class="f"><label for="amName">${t('fullName')}</label><input id="amName" name="full_name" type="text" maxlength="80" required></div>
+      <div class="f"><label for="amEmail">${t('email')}</label><input id="amEmail" name="email" type="email" maxlength="254" autocomplete="off" dir="ltr" required></div></div>
+      <div class="f"><label for="amRole">${t('role')}</label><select id="amRole" name="role">${['client','site','office'].map(r=>opt(r,t('r_'+r),r==='client')).join('')}</select></div>
+      <div class="f"><label>${t('projectsAccess')}</label>${D.projects.length?`<div class="panel rows">${D.projects.map(p=>`<label class="check row"><input type="checkbox" name="p" value="${p.id}"> ${X(p.name)}</label>`).join('')}</div>`:`<div class="hint">${t('noProjects')}</div>`}</div>
+      <div class="btns"><button class="btn sm">${t('addBtn')}</button></div></form></section>
+    ${pend.length?`<section class="sec"><h2>${t('requests')} <span class="pill p-warn num">${pend.length}</span></h2><div class="panel rows">${pend.map(mrow).join('')}</div></section>`:''}`:''}
   <section class="sec"><h2>${t('members')}</h2><div class="panel rows">${members.map(mrow).join('')}</div></section>
   ${mgr?`<section class="sec"><h2>${t('accountsT')}</h2><div class="panel rows">${D.accounts.map(a=>`<button class="row click" data-act="m-acc" data-id="${a.id}"><div class="grow"><div class="t">${esc(accName(a.id))}</div><div class="m">${t('ty_'+a.type)} · ${t('opening')}: ${plain(a.open)}</div></div><span class="amt">${money(accBal(a))}</span></button>`).join('')}</div></section>`:''}`;
 }
@@ -687,7 +722,7 @@ function renderAuth(){
     <form data-form="signin"><div class="f"><label for="aEmail">${t('email')}</label><input id="aEmail" name="email" type="email" autocomplete="email" required></div>
     <div class="f"><label for="aPass">${t('password')}</label><input id="aPass" name="password" type="password" autocomplete="current-password" required minlength="6"></div>
     <button class="btn block"${busy}>${t('signin')}</button></form>
-    <div class="links"><button class="link" data-act="auth" data-s="forgot">${t('forgot')}</button><span>${t('noAccount')} <button class="link" data-act="auth" data-s="signup">${t('signup')}</button></span></div>${demoBtn}`;
+    <div class="links"><button class="link" data-act="auth" data-s="forgot">${t('forgot')}</button></div>${demoBtn}`;
   if(a==='signup')body=`<h1>${t('signup')}</h1><p class="sub">${t('signupSub')}</p>${msg}
     <form data-form="signup"><div class="f"><label for="aName">${t('fullName')}</label><input id="aName" name="full_name" type="text" autocomplete="name" required maxlength="80"></div>
     <div class="f"><label for="aEmail">${t('email')}</label><input id="aEmail" name="email" type="email" autocomplete="email" required></div>
@@ -696,11 +731,9 @@ function renderAuth(){
     <div class="links"><span>${t('haveAccount')} <button class="link" data-act="auth" data-s="signin">${t('signin')}</button></span></div>${demoBtn}`;
   if(a==='forgot')body=`<h1>${t('forgot')}</h1>${msg}<form data-form="forgot"><div class="f"><label for="aEmail">${t('email')}</label><input id="aEmail" name="email" type="email" required></div><button class="btn block"${busy}>${t('sendReset')}</button></form>
     <div class="links"><button class="link" data-act="auth" data-s="signin">${t('backSignin')}</button></div>`;
-  if(a==='newpass')body=`<h1>${t('newPass')}</h1>${msg}<form data-form="newpass"><div class="f"><label for="aPass">${t('newPass')}</label><input id="aPass" name="password" type="password" autocomplete="new-password" required minlength="6"></div><button class="btn block"${busy}>${t('setPass')}</button></form>`;
+  if(a==='newpass')body=`<h1>${t(INVITE?'setYourPass':'newPass')}</h1>${msg}<form data-form="newpass"><div class="f"><label for="aPass">${t('newPass')}</label><input id="aPass" name="password" type="password" autocomplete="new-password" required minlength="6"></div><button class="btn block"${busy}>${t('setPass')}</button></form>`;
   if(a==='check')body=`<h1>${t('checkEmail')}</h1><p class="sub">${esc(t('checkEmailM',{e:S.pendingEmail||''}))}</p><button class="btn block" data-act="auth" data-s="signin">${t('backSignin')}</button>`;
-  if(a==='onboard')body=`<h1>${t('onboardT')}</h1><p class="sub">${t('onboardM')}</p>${msg}
-    <form data-form="create-co" class="panel" style="padding:14px"><h2>${t('createCo')}</h2><div class="f"><label for="coName">${t('coName')}</label><input id="coName" name="company" type="text" required maxlength="80" placeholder="Gindi Studio"></div><p class="sub" style="margin:0">${t('coHint')}</p><button class="btn block"${busy}>${t('createCoBtn')}</button></form>
-    <form data-form="join-co" class="panel" style="padding:14px"><h2>${t('joinCo')}</h2><div class="f"><label for="coCode">${t('joinCode')}</label><input id="coCode" name="code" type="text" required maxlength="12" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.2em;text-align:center"></div><button class="btn ghost block"${busy}>${t('joinBtn')}</button></form>
+  if(a==='onboard')body=`<h1>${t('notLinkedT')}</h1><p class="sub">${t('notLinkedM')}</p>${msg}
     <div class="links"><button class="link" data-act="signout">${t('signout')}</button></div>`;
   if(a==='pending')body=`<h1>${t('pendingT')}</h1><p class="sub">${esc(t('pendingM',{c:LV.company?.name||''}))}</p>${msg}<button class="btn block" data-act="refresh">${t('refresh')}</button><div class="links"><button class="link" data-act="signout">${t('signout')}</button></div>`;
   $('main').innerHTML=`<div class="auth"><div class="auth-card">${body}</div></div>`;
@@ -782,6 +815,28 @@ function mProject(){
     ${itemsEditor([])}
     ${actions(t('newProject'))}</form>`);
 }
+function mTx(id){
+  const x=D.tx.find(y=>y.id===id);if(!x)return;
+  const dateF=`<div class="f"><label for="txDate">${t('date')}</label><input id="txDate" name="date" type="date" value="${esc(x.date||'')}" required></div>`;
+  const amtF=`<div class="f"><label for="txAmt">${t('e_amount')}</label><input id="txAmt" name="amount" type="number" min="1" step="any" inputmode="decimal" required value="${x.amount}"></div>`;
+  const noteF=`<div class="f"><label for="txNote">${t('e_note')}</label><input id="txNote" name="note" type="text" maxlength="120" value="${esc(tx(x.note)||'')}"></div>`;
+  let body='';
+  if(x.kind==='exp'){const p=P(x.project);const ks=p?allItems(p).map(i=>i[0]):Object.keys(ITEMS);if(x.item&&!ks.includes(x.item))ks.push(x.item);
+    body=`<div class="f2"><div class="f"><label for="txPrj">${t('e_project')}</label><select id="txPrj" name="project">${projOpts(D.projects,x.project)}</select></div>
+      <div class="f"><label for="eItem">${t('e_item')}</label><select id="eItem" name="item" data-change="txItem">${ks.map(k=>opt(k,itemName(k),k===x.item)).join('')}${opt('__other',t('otherItem'))}</select></div></div>
+      <div class="f" id="eOtherBox" hidden><label for="eOther">${t('itemNameLbl')}</label><input id="eOther" name="item_other" type="text" maxlength="60"></div>
+      <div class="f2">${amtF}${dateF}</div>${noteF}
+      <div class="f"><label for="txVendor">${t('e_vendor')}</label><input id="txVendor" name="vendor" type="text" maxlength="80" value="${esc(tx(x.vendor)||'')}"></div>
+      ${x.acc?`<div class="f"><label for="txAcc">${t('e_source')}</label><select id="txAcc" name="acc">${accOpts(x.acc)}</select></div>`:`<div class="hint">${t('fromCustody',{e:person(x.by)})} · ${t(x.status)}</div>`}`;}
+  if(x.kind==='pay')body=`<div class="f"><label for="txPrj">${t('e_project')}</label><select id="txPrj" name="project">${projOpts(D.projects,x.project)}</select></div>
+      <div class="f2">${amtF}${dateF}</div><div class="f"><label for="txAcc">${t('account')}</label><select id="txAcc" name="acc">${accOpts(x.acc)}</select></div>${noteF}`;
+  if(x.kind==='give'||x.kind==='ret')body=`<div class="f"><label for="txEng">${t('engineer')}</label><select id="txEng" name="eng">${engOpts(x.eng)}</select></div>
+      <div class="f2">${amtF}${dateF}</div><div class="f"><label for="txAcc">${t('account')}</label><select id="txAcc" name="acc">${accOpts(x.acc)}</select></div>`;
+  if(x.kind==='xfer')body=`<div class="f2"><div class="f"><label for="txFrom">${t('fromEng')}</label><select id="txFrom" name="from">${engOpts(x.from)}</select></div><div class="f"><label for="txTo">${t('toEng')}</label><select id="txTo" name="to">${engOpts(x.to)}</select></div></div><div class="f2">${amtF}${dateF}</div>`;
+  const title={exp:t('k_exp'),pay:t('clientPay'),give:t('k_give'),ret:t('k_ret'),xfer:t('k_xfer')}[x.kind]||'';
+  modal(`${t('editTx')} · ${title}`,`<form data-form="tx" data-id="${x.id}">${body}<div class="hint">${t('editHint')}</div>${actions(t('save'))}
+    <button class="btn bad sm" type="button" data-act="del-tx" data-id="${x.id}">${t('deleteTx')}</button></form>`);
+}
 function mMember(id){
   const pr=D.people[id];if(!pr)return;const role=pr.role==='pending'?'site':pr.role;
   const inP=p=>p.team.includes(id)||(p.clients||[]).includes(id);
@@ -790,6 +845,7 @@ function mMember(id){
     <div class="f"><label for="mRole">${t('role')}</label><select id="mRole" name="role">${['site','office','client','manager'].map(r=>opt(r,t('r_'+r),r===role)).join('')}</select></div>
     <div class="f"><label>${t('projectsAccess')}</label>${D.projects.length?`<div class="panel rows">${D.projects.map(p=>`<label class="check row"><input type="checkbox" name="p" value="${p.id}"${inP(p)?' checked':''}> ${X(p.name)}</label>`).join('')}</div>`:`<div class="hint">${t('noProjects')}</div>`}</div>
     ${actions(t('save'))}
+    <button class="btn ghost sm" type="button" data-act="resend-member" data-id="${id}">${t('resendLink')}</button>
     <button class="btn bad sm" type="button" data-act="remove-member" data-id="${id}">${t('remove')}</button></form>`);
 }
 function mAcc(id){const a=D.accounts.find(x=>x.id===id);if(!a)return;
@@ -973,6 +1029,7 @@ document.addEventListener('click',async e=>{
     case 'open':go({view:'project',pid:id,ptab:'overview'});break;
     case 'ptab':S.ptab=el.dataset.tab;render();break;
     case 'taskF':S.taskF=el.dataset.f;render();break;
+    case 'treF':S.treF=el.dataset.f;render();break;
     case 'alert':{const al=alerts()[+el.dataset.i];if(al)go(al.go);break}
     case 'lang':S.lang=S.lang==='ar'?'en':'ar';pref('lang',S.lang);closeModal();render();break;
     case 'reset':D=seed();saveDemo();render();toast(t('resetDone'));break;
@@ -1001,8 +1058,19 @@ document.addEventListener('click',async e=>{
     case 'm-member':mMember(id);break;
     case 'm-acc':mAcc(id);break;
     case 'm-items':mItems(id);break;
+    case 'm-tx':mTx(id);break;
+    case 'del-tx':
+      if(el.dataset.confirm!=='1'){el.dataset.confirm='1';el.textContent=t('confirmDelete');break}
+      try{
+        if(live()){await must(sb.from('transactions').delete().eq('id',id));closeModal();toast(t('didDelete'));await refresh(true)}
+        else{D.tx=D.tx.filter(y=>y.id!==id);saveDemo();closeModal();render();toast(t('didDelete'))}
+      }catch(err){toast(errMsg(err))}
+      break;
     case 'm-export':mExport(id);break;
     case 'add-item-row':{const box=$('customRows');box.insertAdjacentHTML('beforeend',customRow('',''));box.lastElementChild.querySelector('input').focus();break}
+    case 'resend-member':
+      try{await invokeMember({action:'resend',member:id});toast(t('didResend'))}catch(err){toast(errMsg(err))}
+      break;
     case 'remove-member':
       if(el.dataset.confirm!=='1'){el.dataset.confirm='1';el.textContent=t('confirmRemove');break}
       try{await must(sb.rpc('remove_member',{member:id}));toast(t('didRemove'));closeModal();await refresh(true)}catch(err){toast(errMsg(err))}
@@ -1016,6 +1084,7 @@ document.addEventListener('change',e=>{
   if(c==='role'){S.role=e.target.value;pref('role',S.role);S.view=null;closeModal();render();window.scrollTo({top:0})}
   if(c==='expProject'){$('eItem').innerHTML=itemOpts(e.target.value);expCheck()}
   if(c==='expCheck')expCheck();
+  if(c==='txItem'){const b=$('eOtherBox');if(b)b.hidden=e.target.value!=='__other'}
   if(c==='progProject'){const p=P(e.target.value);$('gVal').value=p.progress;$('gOut').textContent=p.progress+'%'}
 });
 document.addEventListener('input',e=>{const c=e.target.dataset.input;if(c==='expCheck')expCheck();if(c==='progOut')$('gOut').textContent=e.target.value+'%'});
@@ -1048,6 +1117,9 @@ document.addEventListener('submit',async e=>{
   if(['exp','give','xfer','ret','pay'].includes(kind)&&!(amt>0)){toast(t('needAmount'));return}
   if(kind==='xfer'&&v.from===v.to){toast(t('sameEng'));return}
   if(kind==='task'&&!(v.title||'').trim()){toast(t('needTitle'));return}
+  if(kind==='tx'&&v.item==='__other'){v.item=itemKey(v.item_other);if(!v.item){toast(t('needItemName'));return}}
+  if(kind==='tx'&&!(+v.amount>0)){toast(t('needAmount'));return}
+  if(kind==='tx'&&v.from&&v.from===v.to){toast(t('sameEng'));return}
   if(kind==='exp'&&v.item==='__other'){v.item=itemKey(v.item_other);if(!v.item){toast(t('needItemName'));return}}
   const btn=f.querySelector('button[type=submit],button:not([type])');if(btn){if(btn.disabled)return;btn.disabled=true}
   const done=msg=>{toast(msg);closeModal();};
@@ -1080,10 +1152,23 @@ async function submitLive(kind,v,f){
     const row=await must(sb.from('projects').insert({company_id:co,name:v.name.trim(),client_name:(v.client||'').trim(),location:(v.loc||'').trim(),area:+v.area||0,fee_type:v.fee_type,fee_value:+v.fee_value||0,items}).select('id').single());
     msg=t('didProject');closeModal();toast(msg);await refresh(true);go({view:'project',pid:row.id,ptab:'overview'});return;
   }
+  if(kind==='add-member'){
+    const ps=new FormData(f).getAll('p'),email=(v.email||'').trim();
+    if(v.role==='client'&&!ps.length){toast(t('clientNeedsProject'));const b=f.querySelector('button:not([type])');if(b)b.disabled=false;return}
+    await invokeMember({action:'invite',email,full_name:(v.full_name||'').trim(),role:v.role,project_ids:ps});msg=t('didInvite',{e:email});
+  }
   if(kind==='member'){
     const ps=new FormData(f).getAll('p');
     if(v.role==='client'&&!ps.length){toast(t('clientNeedsProject'));const b=f.querySelector('button[type=submit]');if(b)b.disabled=false;return}
     await must(sb.rpc('set_member',{member:f.dataset.id,new_role:v.role,project_ids:ps}));msg=t('didSetMember');
+  }
+  if(kind==='tx'){
+    const x=D.tx.find(y=>y.id===f.dataset.id),up={tx_date:v.date,amount:+v.amount};
+    if(x.kind==='exp'){Object.assign(up,{project_id:v.project,item:v.item,note:v.note||null,vendor:v.vendor||null});if(x.acc&&v.acc)up.account_id=v.acc}
+    if(x.kind==='pay')Object.assign(up,{project_id:v.project,account_id:v.acc,note:v.note||null});
+    if(x.kind==='give'||x.kind==='ret')Object.assign(up,{engineer_id:v.eng,account_id:v.acc});
+    if(x.kind==='xfer')Object.assign(up,{engineer_id:v.from,to_engineer_id:v.to});
+    await must(sb.from('transactions').update(up).eq('id',x.id));msg=t('didUpdate');
   }
   if(kind==='items'){await must(sb.from('projects').update({items:collectItems(new FormData(f)).map(([k,b])=>({k,b}))}).eq('id',f.dataset.id));msg=t('saved')}
   if(kind==='acc'){await must(sb.from('accounts').update({name:(v.name||'').trim()||'—',opening:+v.opening||0}).eq('id',f.dataset.id));msg=t('saved')}
@@ -1106,6 +1191,12 @@ function submitDemo(kind,v,f){
   if(kind==='pay'){D.tx.push({id:nid('t'),kind:'pay',date,project:v.project,amount:amt,acc:v.acc,note:v.note||t('clientPay')});return finish(t('didPay'))}
   if(kind==='task'){D.tasks.push({id:nid('k'),project:v.project,type:v.type,title:v.title.trim(),who:v.who,due:v.due,status:'todo'});return finish(t('didAddTask'))}
   if(kind==='prog'){const p=P(v.project);p.progress=+v.progress;D.updates.push({project:p.id,by:ME[S.role]==='hisham'?'karim':ME[S.role],date,progress:p.progress,note:v.note||`${t('progress')} ${p.progress}%`});return finish(t('didProg'))}
+  if(kind==='tx'){const x=D.tx.find(y=>y.id===f.dataset.id);x.date=v.date;x.amount=+v.amount;
+    if(x.kind==='exp'){x.project=v.project;x.item=v.item;x.note=v.note;x.vendor=v.vendor;if(x.acc&&v.acc)x.acc=v.acc}
+    if(x.kind==='pay'){x.project=v.project;x.acc=v.acc;x.note=v.note}
+    if(x.kind==='give'||x.kind==='ret'){x.eng=v.eng;x.acc=v.acc}
+    if(x.kind==='xfer'){x.from=v.from;x.to=v.to}
+    return finish(t('didUpdate'))}
   if(kind==='items'){P(f.dataset.id).items=collectItems(new FormData(f));return finish(t('saved'))}
   if(kind==='fee'){const p=P(f.dataset.id);p.fee={type:v.type,v:Math.max(0,+v.v||0)};p.showFee=!!v.show;return finish(t('saved'))}
   if(kind==='project'){if(!(v.name||'').trim()){toast(t('needName'));const b=f.querySelector('button[type=submit]');if(b)b.disabled=false;return}

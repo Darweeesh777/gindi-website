@@ -1311,6 +1311,10 @@ class StaticExportTests(SimpleTestCase):
             app_files = sorted(p.relative_to(source) for p in source.rglob('*') if p.is_file())
             self.assertIn(Path('index.html'), app_files)
             self.assertIn(Path('sw.js'), app_files)
+            # Gindi Studio only: after signing up, people join with the code; nobody creates a company.
+            app_js = (source / 'app.js').read_text(encoding='utf-8')
+            self.assertNotIn('<form data-form="create-co"', app_js)
+            self.assertIn('company creation is closed', app_js)
             self.assertEqual(sorted(p.relative_to(dist / 'app') for p in (dist / 'app').rglob('*') if p.is_file()), app_files)
             for name in app_files:
                 self.assertEqual((dist / 'app' / name).read_bytes(), (source / name).read_bytes(), name)
