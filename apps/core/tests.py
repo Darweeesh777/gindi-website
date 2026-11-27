@@ -911,6 +911,12 @@ class HomepageTests(SimpleTestCase):
             footer = html[html.index('<footer'):html.index('</footer>')]
             self.assertIn(f'<a class="site-nav__link" href="{home}">', header)
             self.assertIn(f'<li><a href="{home}">', footer)
+            # The Gindi Studio app, last in the menu, in the page's language.
+            app = 'App' if prefix == '' else 'التطبيق'
+            self.assertIn(f'<a class="site-nav__link" href="/app/">{app}</a></li>', header)
+            self.assertIn(f'<li><a href="/app/">{app}</a></li>', footer)
+            links = re.findall(r'class="site-nav__link" href="([^"]+)"', header)
+            self.assertEqual(links[-1], '/app/')
             for part in (header, footer):
                 self.assertNotIn('#process', part)
                 self.assertNotIn('>Process<', part)

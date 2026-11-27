@@ -61,6 +61,7 @@ CONTENT = {
             'process': 'Process',
             'about': 'About',
             'contact': 'Contact',
+            'app': 'App',
         },
         'hero': {
             'eyebrow': 'Interior Design Studio',
@@ -575,6 +576,7 @@ CONTENT = {
             'process': 'منهجية العمل',
             'about': 'عن الاستوديو',
             'contact': 'تواصل',
+            'app': 'التطبيق',
         },
         'hero': {
             'eyebrow': 'استوديو تصميم داخلي',

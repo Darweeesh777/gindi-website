@@ -44,6 +44,8 @@ def _context(lang, page, view, kwargs=None):
             nav.append({'id': section, 'label': label, 'href': href, 'current': current.get(page, ''), 'section': False})
         else:
             nav.append({'id': section, 'label': label, 'href': f'{nav_base}#{section}', 'current': '', 'section': True})
+    # Last: the Gindi Studio app (studio_app/, published at /app/ by export_static).
+    nav.append({'id': 'app', 'label': CONTENT[lang]['nav']['app'], 'href': '/app/', 'current': '', 'section': False})
     return {
         'lang': lang,
         'dir': LANGUAGES[lang]['dir'],
